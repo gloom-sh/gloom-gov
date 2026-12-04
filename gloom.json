@@ -1,0 +1,36 @@
+{
+  "id": "gov",
+  "name": "Government Awards & Congress",
+  "tagline": "Government procurement awards and US Congressional stock trade disclosures",
+  "description": "Track government contracts, subcontractors, agency concentration, and House/Senate periodic transaction disclosures.",
+  "categories": [
+    "research",
+    "data"
+  ],
+  "targets": [
+    "cli",
+    "tui",
+    "desktop",
+    "web"
+  ],
+  "hosts": [],
+  "contributes": {
+    "panes": [
+      "awards",
+      "congress-trades"
+    ],
+    "shortcuts": [
+      {
+        "code": "AWARDS",
+        "name": "Government Awards",
+        "description": "Government awards, company history, agency concentration, and revenue exposure."
+      },
+      {
+        "code": "CG",
+        "name": "Congress Trades",
+        "description": "House and Senate periodic transaction disclosures."
+      }
+    ]
+  },
+  "minGloom": "0.20.26"
+}
