@@ -118,7 +118,7 @@ export const awardsHeadless: HeadlessPaneDefinition<"bundle"> = {
   describe: "Government awards, agency concentration and company exposure (Pro)",
   async load(args, ctx) {
     if (args.options.award) {
-      const detail = await fetchAward(String(args.options.award), ctx.apiClient, ctx.signal, args.options.revisionsCursor ? String(args.options.revisionsCursor) : undefined);
+      const detail = await fetchAward(String(args.options.award), undefined, ctx.signal, args.options.revisionsCursor ? String(args.options.revisionsCursor) : undefined);
       // The award's source's statements: its licence's, and how its amounts read when one it prints is withheld.
       const withheld = [detail.row, ...detail.revisions.map((revision) => revision.award), ...detail.subawards, ...detail.modifications]
         .some((row) => row && amountWithheld(row));
@@ -131,7 +131,7 @@ export const awardsHeadless: HeadlessPaneDefinition<"bundle"> = {
     }
     const filter: AwardFilter = { ticker: args.rawArgument.trim().toUpperCase() || undefined, awardType: args.options.type as AwardFilter["awardType"], limit: Number(args.options.limit ?? 100) };
     for (const key of [...FILTER_KEYS, "cursor"] as const) if (args.options[key]) filter[key] = String(args.options[key]);
-    const data = await fetchAwards(filter, ctx.apiClient, ctx.signal);
+    const data = await fetchAwards(filter, undefined, ctx.signal);
     // A preview's rows are anyone's, and Pro's are empty either way, so only those two ask whether the ticker exists.
     const missing = filter.ticker && (data.locked || !data.rows.length) ? await notATicker(filter.ticker, ctx) : null;
     const lock = awardsPreviewNote(data, filter);
