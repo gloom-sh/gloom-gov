@@ -110,7 +110,7 @@ const defaultDependencies: CongressHeadlessDependencies = {
     owner: args.options.owner === "all" ? undefined : args.options.owner as CloudCongressHouseParams["owner"],
     assetType: args.options.assetType === "all" ? undefined : args.options.assetType as CloudCongressHouseParams["assetType"],
     minAmount: Number(args.options.minAmount ?? 0),
-  }, ctx.apiClient, ctx.signal),
+  }, undefined, ctx.signal),
 };
 
 /** The filter bar's state for the filters asked for, as the pane stores it: "all" and a zero minimum are no filter. Null when none was. */
