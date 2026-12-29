@@ -44,7 +44,7 @@ import {
   type TradeColumn,
   type TradeColumnId,
 } from "./model";
-import { congressReturnColor, renderCongressTradeCell } from "./table";
+import { congressReturnColor, renderCongressTradeCell, sideColor } from "./table";
 import { useCongressFeed } from "./use-feed";
 import { congressFreshnessFooter, latestCongressFiling } from "./footer";
 import { congressReturnUnavailableText } from "./return-status";
@@ -106,7 +106,7 @@ export function TradeDetail({
         {/* The detail title already carries the member and ticker. */}
         <KeyValueRow {...DETAIL_ROW} label="chamber" value={`${trade.chamber === "senate" ? "Senate" : "House"}${trade.stateDistrict ? ` · ${trade.stateDistrict}` : ""}`} tone="muted" />
         <KeyValueRow {...DETAIL_ROW} label="party" value={trade.party ?? MISSING_VALUE} />
-        <KeyValueRow {...DETAIL_ROW} label="side" value={trade.transactionType} tone={trade.side === "BUY" ? "positive" : trade.side === "SELL" ? "negative" : trade.side === "OTHER" ? "muted" : undefined} />
+        <KeyValueRow {...DETAIL_ROW} label="side" value={trade.transactionType} color={trade.side === "BUY" || trade.side === "SELL" ? sideColor(trade.side) : undefined} tone={trade.side === "OTHER" ? "muted" : undefined} />
         <KeyValueRow {...DETAIL_ROW} label="asset" value={fit(plainAssetName(trade.assetName))} />
         <KeyValueRow {...DETAIL_ROW} label="amount" value={trade.amount} color={colors.textBright} />
         <KeyValueRow {...DETAIL_ROW} label="owner" value={trade.owner} />
