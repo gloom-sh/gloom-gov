@@ -31,9 +31,9 @@ function congressReturnCell(value: number | null | undefined): DataTableCell {
   return { text: formatCongressReturn(value), color: congressReturnColor(value) };
 }
 
-function sideColor(side: CloudCongressTradePayload["side"]): string {
-  if (side === "BUY") return colors.positive;
-  if (side === "SELL") return colors.negative;
+export function sideColor(side: CloudCongressTradePayload["side"]): string {
+  if (side === "BUY") return signedColor(1, colors);
+  if (side === "SELL") return signedColor(-1, colors);
   if (side === "EXCHANGE") return colors.text;
   return colors.textDim;
 }
@@ -91,7 +91,7 @@ export function renderCongressTickerCell(ticker: CloudCongressTickerPayload, col
   if (column.id === "ticker") return { text: ticker.ticker, color: colors.textBright };
   if (column.id === "range") return { text: formatAmountRange(ticker.estimatedLow, ticker.estimatedHigh), color: colors.text };
   if (column.id === "lastFilingDate") return { ...dayCell(ticker.lastFilingDate), color: colors.textDim };
-  return { text: String(ticker[column.id]), color: column.id === "buyCount" ? colors.positive : column.id === "sellCount" ? colors.negative : colors.text };
+  return { text: String(ticker[column.id]), color: column.id === "buyCount" ? sideColor("BUY") : column.id === "sellCount" ? sideColor("SELL") : colors.text };
 }
 
 export function renderCongressMemberCell(
@@ -109,9 +109,9 @@ export function renderCongressMemberCell(
     case "trades":
       return { text: String(member.tradeCount), color: colors.textBright, attributes: TextAttributes.BOLD };
     case "buys":
-      return { text: String(member.buyCount), color: colors.positive };
+      return { text: String(member.buyCount), color: sideColor("BUY") };
     case "sells":
-      return { text: String(member.sellCount), color: colors.negative };
+      return { text: String(member.sellCount), color: sideColor("SELL") };
     case "range":
       return { text: formatAmountRange(member.estimatedLow, member.estimatedHigh), color: colors.textBright };
     case "last":
